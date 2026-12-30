@@ -1,3 +1,6 @@
+import { useState } from 'react'
+import { BADGE_VARIANTS, Badge } from './ui/badge.tsx'
+import type { BadgeVariant } from './ui/badge.tsx'
 import { BUTTON_SIZES, BUTTON_VARIANTS, Button } from './ui/button.tsx'
 import type { ButtonVariant } from './ui/button.tsx'
 
@@ -8,13 +11,22 @@ const VARIANT_LABELS = {
   danger: 'Danger',
 } satisfies Record<ButtonVariant, string>
 
+const BADGE_LABELS = {
+  neutral: 'Черновик',
+  success: 'Опубликовано',
+  warning: 'На проверке',
+  danger: 'Отклонено',
+} satisfies Record<BadgeVariant, string>
+
 export const Showcase = () => {
+  const [visibleBadges, setVisibleBadges] = useState<readonly BadgeVariant[]>(BADGE_VARIANTS)
+
   return (
     <main className="min-h-screen bg-surface-muted px-4 py-12 text-text">
       <div className="mx-auto flex max-w-4xl flex-col gap-12">
         <header className="flex flex-col gap-2">
           <h1 className="text-4xl font-bold">UI Lab</h1>
-          <p className="text-text-muted">Витрина компонента Button</p>
+          <p className="text-text-muted">Витрина компонентов Button и Badge</p>
         </header>
 
         <section className="flex flex-col gap-4">
@@ -80,6 +92,45 @@ export const Showcase = () => {
               <a href="https://github.com/jpegxxl-arch/ui-lab" target="_blank" rel="noreferrer">
                 Открыть репозиторий
               </a>
+            </Button>
+          </div>
+        </section>
+
+        <section className="flex flex-col gap-4">
+          <h2 className="text-xl font-semibold">Badge: обычные и закрываемые</h2>
+          <div className="flex flex-col gap-4 rounded-xl border border-border bg-surface p-4">
+            <div className="flex flex-wrap gap-4">
+              {BADGE_VARIANTS.map((variant) => (
+                <Badge key={variant} variant={variant}>
+                  {BADGE_LABELS[variant]}
+                </Badge>
+              ))}
+            </div>
+            <div className="flex min-h-11 flex-wrap items-center gap-4">
+              {visibleBadges.map((variant) => (
+                <Badge
+                  key={variant}
+                  variant={variant}
+                  dismissible
+                  onDismiss={() =>
+                    setVisibleBadges((current) => current.filter((item) => item !== variant))
+                  }
+                >
+                  {BADGE_LABELS[variant]}
+                </Badge>
+              ))}
+              {visibleBadges.length === 0 && (
+                <p className="text-text-muted">Все бейджи закрыты</p>
+              )}
+            </div>
+            <Button
+              variant="secondary"
+              size="sm"
+              className="self-start"
+              disabled={visibleBadges.length === BADGE_VARIANTS.length}
+              onClick={() => setVisibleBadges(BADGE_VARIANTS)}
+            >
+              Вернуть бейджи
             </Button>
           </div>
         </section>
