@@ -1,1 +1,38 @@
 @import "tailwindcss";
+
+/*
+ * Временные токены цветов.
+ * Позже их заменит пайплайн токенов (tokens.json → CSS-переменные).
+ * Каждая переменная --color-* автоматически становится классом Tailwind:
+ * --color-primary → bg-primary, text-primary, outline-primary и т. д.
+ */
+@theme {
+  /* Поверхности и текст страницы */
+  --color-surface: oklch(100% 0 0);
+  --color-surface-muted: oklch(97% 0.005 265);
+  --color-border: oklch(90% 0.01 265);
+  --color-text: oklch(21% 0.03 265);
+  --color-text-muted: oklch(50% 0.02 265);
+
+  /* Primary */
+  --color-primary: oklch(52% 0.2 265);
+  --color-primary-hover: oklch(45% 0.2 265);
+  --color-on-primary: oklch(100% 0 0);
+
+  /* Secondary */
+  --color-secondary: oklch(94% 0.02 265);
+  --color-secondary-hover: oklch(89% 0.03 265);
+  --color-on-secondary: oklch(30% 0.08 265);
+
+  /* Ghost */
+  --color-ghost-hover: oklch(95% 0.015 265);
+  --color-on-ghost: oklch(40% 0.15 265);
+
+  /* Danger */
+  --color-danger: oklch(55% 0.21 25);
+  --color-danger-hover: oklch(48% 0.2 25);
+  --color-on-danger: oklch(100% 0 0);
+
+  /* Рамка фокуса с клавиатуры */
+  --color-focus-ring: oklch(62% 0.19 255);
+}
