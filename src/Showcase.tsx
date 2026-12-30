@@ -72,17 +72,6 @@ export const Showcase = () => {
             </div>
           </div>
         </section>
-
-        <section className="flex flex-col gap-4">
-          <h2 className="text-xl font-semibold">Ссылка, выглядящая как кнопка</h2>
-          <div className="flex flex-wrap gap-4 rounded-xl border border-border bg-surface p-4">
-            <Button asChild variant="secondary">
-              <a href="https://github.com/jpegxxl-arch/ui-lab" target="_blank" rel="noreferrer">
-                Открыть репозиторий
-              </a>
-            </Button>
-          </div>
-        </section>
       </div>
     </main>
   )
