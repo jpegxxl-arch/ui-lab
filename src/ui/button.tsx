@@ -1,3 +1,4 @@
+import { Slot } from '@radix-ui/react-slot'
 import type { ComponentProps } from 'react'
 
 /* Списки допустимых значений — как свойства варианта у компонента в Figma */
@@ -11,6 +12,8 @@ export type ButtonSize = (typeof BUTTON_SIZES)[number]
 export type ButtonProps = ComponentProps<'button'> & {
   variant?: ButtonVariant
   size?: ButtonSize
+  /** true — стили кнопки применяются к дочернему элементу (например, <a>) */
+  asChild?: boolean
 }
 
 /* Общие стили: раскладка, фокус с клавиатуры, нажатие, отключённое состояние */
@@ -40,6 +43,7 @@ const SIZE_STYLES = {
 export const Button = ({
   variant = 'primary',
   size = 'md',
+  asChild = false,
   className,
   type = 'button',
   ...props
@@ -47,6 +51,10 @@ export const Button = ({
   const classes = [BASE_STYLES, VARIANT_STYLES[variant], SIZE_STYLES[size], className]
     .filter(Boolean)
     .join(' ')
+
+  if (asChild) {
+    return <Slot className={classes} {...props} />
+  }
 
   return <button type={type} className={classes} {...props} />
 }
